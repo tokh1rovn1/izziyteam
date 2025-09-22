@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 700px;">
+
+  <!-- Profil Header -->
+  <div class="mb-4 mt-3">
+    <h2 class="fw-semibold mb-1" style="font-size: 24px;">👤 Foydalanuvchi Profil</h2>
+    <p class="text-muted" style="font-size: 14px;">Shaxsiy maʼlumotlaringiz va qo‘shilgan guruhlar ro‘yxati</p>
+  </div>
+
+  <!-- User Card -->
+  <div class="border rounded-3 p-4 mb-5 shadow-sm" style="background-color: #f9f9f9;">
+    <h5 class="mb-2" style="font-weight: 600;">@{{ user.username }}</h5>
+    <p class="mb-1"><span class="text-muted">📧 Email:</span> {{ user.email|default:"Mavjud emas" }}</p>
+    <p class="mb-0"><span class="text-muted">🕓 Ro‘yxatdan o‘tgan:</span> {{ user.date_joined|date:"d-m-Y H:i" }}</p>
+  </div>
+
+  <!-- Group Section Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-semibold mb-0" style="font-size: 20px;">
+      📌 Qo‘shilgan Guruhlar <span class="badge bg-dark">{{ user.groupmembership_set.count }}</span>
+    </h4>
+    <a href="{% url 'create_group' %}" class="btn btn-dark btn-sm rounded-pill px-3">+ Yangi guruh</a>
+  </div>
+
+  <!-- Group List -->
+  {% if user.groupmembership_set.exists %}
+    <div class="list-group shadow-sm rounded-3 mb-5">
+      {% for membership in user.groupmembership_set.all %}
+        <div class="list-group-item list-group-item-action py-3 px-4 d-flex justify-content-between align-items-start flex-column flex-md-row">
+          <div>
+            <h6 class="mb-1" style="font-weight: 600;">{{ membership.group.name }}</h6>
+            <p class="mb-1 text-muted" style="font-size: 14px;">{{ membership.group.description|default:"Tavsif mavjud emas" }}</p>
+            <a href="{{ membership.group.telegram_link }}" target="_blank" class="text-decoration-none text-dark">
+              Sherik bilan bog'lanish-> 🔗 @{{ membership.group.telegram_username }}
+            </a>
+          </div>
+
+          <div class="d-flex flex-column mt-2 mt-md-0">
+            <!-- Chiqish tugmasi -->
+            <form method="post" action="{% url 'leave_group' membership.group.id %}" class="mb-1">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger btn-sm rounded-pill">Chiqish</button>
+            </form>
+
+            <!-- Agar foydalanuvchi guruh egasi bo‘lsa, o‘chirish tugmasi -->
+            {% if membership.group.creator == user %}
+              <form method="post" action="{% url 'delete_group' membership.group.id %}" onsubmit="return confirm('Ushbu guruhni o‘chirmoqchimisiz?');">
+                {% csrf_token %}
+                <button class="btn btn-outline-dark btn-sm rounded-pill">🗑️ O‘chirish</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-light border text-muted text-center rounded-3">
+      Siz hech qanday guruhga qo‘shilmagansiz.
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

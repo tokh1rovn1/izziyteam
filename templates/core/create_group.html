@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Yangi Guruh Yaratish{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">➕ Yangi Guruh Yaratish</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label class="form-label" for="id_service">Xizmat (Service)</label>
+      {{ form.service }}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="id_name">Guruh nomi</label>
+      {{ form.name }}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="id_description">Guruh tavsifi</label>
+      {{ form.description }}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="id_telegram_username">Telegram username</label>
+      {{ form.telegram_username }}
+      <div class="form-text">Masalan: <code>examplegroup</code>. Havola avtomatik yaratiladi.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="id_max_members">Maksimal a’zolar soni</label>
+      {{ form.max_members }}
+    </div>
+
+    <button type="submit" class="btn btn-success">Yaratish</button>
+    <a href="{% url 'profile' %}" class="btn btn-secondary ms-2">Bekor qilish</a>
+  </form>
+</div>
+{% endblock %}

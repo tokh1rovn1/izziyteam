@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Obuna Platforma{% endblock %}</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #fff;
+      color: #111;
+      font-size: 15px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 0.8rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-link {
+      font-weight: 400;
+      font-size: 14px;
+      margin-left: 1rem;
+    }
+
+    /* Main content */
+    main.container {
+      flex: 1;
+      padding-top: 100px;
+      padding-bottom: 60px;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    p {
+      color: #555;
+    }
+
+    /* Footer */
+    footer {
+      background: #fafafa;
+      border-top: 1px solid #eee;
+      padding: 2rem 0;
+      font-size: 13px;
+      text-align: center;
+      color: #777;
+    }
+
+    footer a {
+      color: #555;
+      margin: 0 8px;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover {
+      background-color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-brand {
+        font-size: 16px;
+      }
+      .nav-link {
+        font-size: 13px;
+      }
+    }
+    /* mavjud stil qatorlariga qo‘shimcha */
+
+  /* Umumiy elementlar uchun silliq o'tishlar */
+  a, button, .card, input {
+    transition: all 0.2s ease-in-out;
+  }
+
+  /* Navbar hover effekti */
+  .nav-link:hover {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  /* Card hover animatsiyasi */
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Tugmalar hover */
+  .btn:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+
+  /* Kirish/ro‘yxatdan o‘tish sahifasi inputlari uchun e’tiborni jalb qiluvchi animatsiya */
+  input:focus {
+    border-color: #000;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Footerga silliq paydo bo‘lish animatsiyasi */
+  footer {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  /* Fade-in up animatsiyasi */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Sahifa yuklanganda container silliq chiqishi */
+  main.container {
+    animation: fadeIn 0.6s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Search input hover */
+  input[type="search"]:hover {
+    background-color: #f9f9f9;
+  }
+  .floating-logos {
+  position: relative;
+  height: 120px;
+  margin-top: 60px;
+  overflow: hidden;
+}
+
+.floating-logos .logo {
+  position: absolute;
+  width: 40px;
+  opacity: 0.7;
+  animation: float 8s infinite ease-in-out;
+  filter: grayscale(100%); /* qora-oq ko‘rinish */
+}
+
+.floating-logos .chatgpt    { top: 20px; left: 5%;  animation-delay: 0s; }
+.floating-logos .grok       { top: 60px; left: 20%; animation-delay: 1s; }
+.floating-logos .deepseek   { top: 30px; left: 40%; animation-delay: 2s; }
+.floating-logos .gemini     { top: 70px; left: 60%; animation-delay: 3s; }
+.floating-logos .leonardo   { top: 40px; left: 80%; animation-delay: 4s; }
+
+@keyframes float {
+  0%   { transform: translateY(0);   opacity: 0.6; }
+  50%  { transform: translateY(-15px); opacity: 1; }
+  100% { transform: translateY(0);   opacity: 0.6; }
+}
+.floating-icons-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 10px;
+  animation: floatY 6s ease-in-out infinite;
+}
+
+.floating-icons-container img {
+  width: clamp(50px, 8vw, 80px);
+  filter: grayscale(100%);
+  transition: transform 0.3s, filter 0.3s;
+  opacity: 0.85;
+}
+
+.floating-icons-container img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+  </style>
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light shadow-none fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'home' %}">Obuna</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="{% url 'catalog' %}">Katalog</a></li>
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Profil</a></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button class="btn btn-link nav-link" type="submit">Chiqish</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Kirish</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Ro‘yxatdan o‘tish</a></li>
+        {% endif %}
+      </ul>
+
+      <!-- 🔍 Search input -->
+      <form class="d-flex ms-3" role="search" action="{% url 'search' %}" method="get">
+        <input class="form-control form-control-sm" type="search" placeholder="Izlash..." name="q" value="{{ request.GET.q }}">
+      </form>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Content -->
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>&copy; {{ now|date:"Y" }} Obuna Platforma</p>
+    <p>
+      <a href="https://t.me/yourchannel" target="_blank">Telegram</a> |
+      <a href="mailto:info@example.com">Email</a> |
+      <a href="tel:+998901234567">Telefon</a>
+    </p>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

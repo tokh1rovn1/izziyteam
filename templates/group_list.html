@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}{{ service.name }} Guruhlari{% endblock %}
+
+{% block content %}
+<h2>{{ service.name }} Guruhlari</h2>
+
+{% if groups %}
+  <div class="row">
+    {% for group in groups %}
+      <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ group.name }}</h5>
+            <p class="card-text">{{ group.description|default:"Tavsif mavjud emas." }}</p>
+            <p class="card-text">
+              <small class="text-muted">Maksimal a'zolar: {{ group.max_members }}</small>
+            </p>
+
+            {% if user.is_authenticated %}
+              {% if group.id in joined_group_ids %}
+                <span class="badge bg-success">Allaqachon qo‘shilgansiz</span>
+              {% elif group.groupmembership_set.count >= group.max_members %}
+                <span class="badge bg-danger">Guruh to‘lgan</span>
+              {% else %}
+                <a href="{% url 'join_group' group.id %}" class="btn btn-primary btn-sm">Qo‘shilish</a>
+              {% endif %}
+            {% else %}
+              <p class="text-muted">Qo‘shilish uchun avval <a href="{% url 'login' %}">kirish</a> kerak.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Bu servis uchun hali hech qanday guruh mavjud emas.</p>
+{% endif %}
+{% endblock %}

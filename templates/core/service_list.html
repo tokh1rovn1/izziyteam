@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ category.name }} Servislar{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{{ category.name }} Servislar</h2>
+
+<div class="row">
+  {% for service in services %}
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ service.name }}</h5>
+          <!-- Guruhlar sahifasiga link qo‘shish mumkin -->
+          <a href="{% url 'group_list' service.id %}" class="btn btn-outline-primary btn-sm mt-2">Guruhlar</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <p>Bu kategoriya uchun hech qanday servis mavjud emas.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

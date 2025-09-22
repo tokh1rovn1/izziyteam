@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Ro'yxatdan o'tish{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width: 500px;">
+  <h2 class="mb-4 text-center">Ro'yxatdan o'tish</h2>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="mb-3">
+        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}
+          <div class="form-text text-muted">{{ field.help_text }}</div>
+        {% endif %}
+        {% for error in field.errors %}
+          <div class="text-danger small">{{ error }}</div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-dark w-100">Ro'yxatdan o'tish</button>
+  </form>
+
+  <div class="mt-4 text-center">
+    <p>Akkauntingiz bormi? <a href="{% url 'login' %}">Kirish</a></p>
+  </div>
+</div>
+{% endblock %}
