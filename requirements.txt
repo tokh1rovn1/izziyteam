@@ -1,0 +1,9 @@
+asgiref==3.7.2
+Django==4.2.6
+djangorestframework==3.14.0 # Agar DRF ishlatilgan bo'lsa
+psycopg2-binary==2.9.9      # Agar PostgreSQL ishlatilgan bo'lsa
+Pillow==10.1.0             # Agar rasmlar bilan ishlanilgan bo'lsa
+sqlparse==0.4.4
+tzdata==2023.3
+gunicorn==21.2.0           # Agar deploy uchun ishlatilsa
+# ... va boshqa qo'shimcha kutubxonalar
